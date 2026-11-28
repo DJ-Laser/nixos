@@ -29,7 +29,7 @@
         inputs.niri.homeModules.niri
       ];
 
-      home.packages = [pkgs.xwayland-satellite];
+      home.packages = with pkgs; [xwayland-satellite xdg-terminal-exec];
       programs.niri.enable = true;
 
       programs.niri.settings = let
@@ -74,6 +74,8 @@
             matches = [{app-id = "ttypicker";}];
             open-floating = true;
             open-focused = true;
+            default-column-width.proportion = 0.8;
+            default-window-height.proportion = 0.8;
           }
         ];
       };

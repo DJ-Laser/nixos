@@ -68,7 +68,43 @@ in {
         colorTheme.enable = true;
       };
 
-      programs.alacritty.enable = true;
+      programs.kitty = {
+        enable = true;
+
+        settings = {
+          window_padding_width = 0;
+          hide_window_decorations = "yes";
+          confirm_os_window_close = 0;
+          remember_window_size = "no";
+
+          scrollback_lines = 10000;
+          repaint_delay = 10;
+          input_delay = 2;
+
+          enable_audio_bell = "no";
+          visual_bell_duration = "0.0";
+          window_alert_on_bell = "yes";
+
+          placement_strategy = "top-left";
+          text_composition_strategy = "legacy";
+          box_drawing_scale = "0.001, 0.5, 1, 1.5";
+
+          # Disable Tabs
+          tab_bar_style = "hidden";
+          "map kitty_mod+t" = "no_op";
+          "map kitty_mod+q" = "no_op";
+          "map kitty_mod+right" = "no_op";
+          "map kitty_mod+left" = "no_op";
+          "map kitty_mod+." = "no_op";
+          "map kitty_mod+," = "no_op";
+          "map kitty_mod+alt+t" = "no_op";
+        };
+      };
+
+      xdg.configFile."xdg-terminals.list".text = ''
+        kitty.desktop
+      '';
+
       programs.ripgrep.enable = true;
       programs.fd.enable = true;
 

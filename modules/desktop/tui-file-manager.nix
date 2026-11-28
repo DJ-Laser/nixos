@@ -14,6 +14,10 @@
         self',
         ...
       }: {
+        home.packages = with pkgs; [
+          xdg-terminal-exec
+        ];
+
         programs.yazi = {
           plugins = {
             filechooser = {
@@ -53,10 +57,9 @@
           };
         };
 
-        xdg.configFile."ttypicker/config.toml".text = let
-        in ''
+        xdg.configFile."ttypicker/config.toml".text = ''
           [FileChooser]
-          term="alacritty --class ttypicker --title {TITLE} -e"
+          term="xdg-terminal-exec --app-id=ttypicker --title={TITLE} --"
           exec="yazi --chooser-file={OUT_PATH} {IN_PATH}"
           in_path="{SUGGESTED_PATH}"
         '';

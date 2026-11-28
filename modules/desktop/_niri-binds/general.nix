@@ -9,12 +9,13 @@ with actions; {
   # Application hotkeys
   "Mod+Shift+Slash".action = show-hotkey-overlay;
   "Mod+T" = {
-    hotkey-overlay.title = "Open the Alacritty terminal";
-    action = spawn "alacritty";
+    hotkey-overlay.title = "Open the default terminal";
+    action = spawn "xdg-terminal-exec";
   };
   "Mod+Shift+T" = {
     hotkey-overlay.title = "Silly :3";
-    action = spawn "alacritty" "-e" "${lib.getExe pkgs.cmatrix}";
+    # In Niri, additional execution arguments must be passed as an ordered array of strings
+    action = spawn "xdg-terminal-exec" "${lib.getExe pkgs.cmatrix}";
   };
   "Mod+D" = {
     hotkey-overlay.title = "Open the N16 Launcher";
